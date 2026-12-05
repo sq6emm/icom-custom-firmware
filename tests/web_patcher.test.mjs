@@ -58,6 +58,22 @@ const PY_OFFICIAL = {
     "lzss_main_len": 2032772,
     "identity_repack_md5": "5a1f881ea2c1148c3693b4ae656bff75"
   },
+  "642ea98f39d280e3c921c85694407039": {
+    "file": "705E141.dat",
+    "main_md5": "f0936fc57a856cbb8666df8fe388c873",
+    "boot_md5": "9f97d0004c205a5d5bb247578098e153",
+    "lzss_main_md5": "ecb2528944a8fef81dea4f445c45d291",
+    "lzss_main_len": 2033724,
+    "identity_repack_md5": "bcf909f9a8f3579c22bb92d5385494de"
+  },
+  "ed3093d8ac3239e442031782efe4ca7b": {
+    "file": "705J141.dat",
+    "main_md5": "d9cf7dd3ecdc9b31ba5171e78dca6c86",
+    "boot_md5": "9f97d0004c205a5d5bb247578098e153",
+    "lzss_main_md5": "165a12b100dd906c8de789f2cabef504",
+    "lzss_main_len": 2033496,
+    "identity_repack_md5": "e53f0ba76ba5fcd4a21e18c37ec1add7"
+  },
   "6f04fd2248ba39254ed01b30b52ce36a": {
     "file": "9700E150.dat",
     "main_md5": "eea365d28c007ce44aded0a37955913f",
@@ -150,7 +166,7 @@ test('docs/patches/index.json: one release per input, patch files present and ma
 });
 
 // ---- official firmware (skipped when absent) -------------------------------------------
-const OFFICIAL = { '705E140.dat': null, '705J140.dat': null, '9700E150.dat': null };
+const OFFICIAL = { '705E140.dat': null, '705J140.dat': null, '705E141.dat': null, '705J141.dat': null, '9700E150.dat': null };
 for (const name of Object.keys(OFFICIAL)) OFFICIAL[name] = findDat(name);
 const loaded = {};
 const load = (name) => (loaded[name] ??= new Uint8Array(readFileSync(OFFICIAL[name])));

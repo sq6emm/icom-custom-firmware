@@ -100,6 +100,8 @@
       <li><strong>IC-9700:</strong> hold POWER while connecting the DC supply (about 5&nbsp;s).</li>
       <li><strong>IC-705:</strong> hold POWER at power-on until the LED blinks (about 3&nbsp;s).</li>
     </ul>
+    <p>The IC-705 E release for Icom firmware 1.41 keeps Icom's own bootloader (no slot switching); go back by installing the
+      previous <code>.dat</code> with the normal SD-card update.</p>
     <p>A slot that is structurally damaged is detected, and the radio falls back to the other slot automatically.</p>
 
     <h3>Before you connect a transverter</h3>
@@ -194,9 +196,26 @@
     decoders on the radio's DECODE screen (WSJT-X-style output), a beacon, QSO mode, PSKReporter spotting and APRS. They are optional &mdash;
     the firmware works without them. The firmware image and the bundle belong together: use the bundle with the same release number.</p>
     <ul class="apps-dl">
-      <li><a href="apps/ICAP-apps-705E-20261119v14.zip" download>IC-705 E &mdash; SD-apps bundle 20261119v14 (for firmware 20261119v14 only)</a></li>
-      <li><a href="apps/ICAP-apps-705J-20261119v14.zip" download>IC-705 J &mdash; SD-apps bundle 20261119v14 (for the J firmware 20261119v14 only; ICAPSPOT.BIN / ICAPCOLD.BIN differ from E)</a></li>
+      <li><a href="apps/ICAP-apps-705E-20261204v17.zip" download>IC-705 E (Icom 1.41) &mdash; SD-apps bundle 20261204v17 (for firmware 20261204v17 only)</a></li>
+      <li><a href="apps/ICAP-apps-705J-20261204v17.zip" download>IC-705 J (Icom 1.41) &mdash; SD-apps bundle 20261204v17 (for the J firmware 20261204v17 only; ICAPSPOT.BIN / ICAPCOLD.BIN differ from E)</a></li>
+      <li><a href="apps/ICAP-apps-705E-20261119v14.zip" download>IC-705 E (Icom 1.40) &mdash; SD-apps bundle 20261119v14 (for firmware 20261119v14 only)</a></li>
+      <li><a href="apps/ICAP-apps-705J-20261119v14.zip" download>IC-705 J (Icom 1.40) &mdash; SD-apps bundle 20261119v14 (for the J firmware 20261119v14 only; ICAPSPOT.BIN / ICAPCOLD.BIN differ from E)</a></li>
       <li><a href="apps/ICAP-apps-9700-20261119v14.zip" download>IC-9700 &mdash; SD-apps bundle 20261119v14 (for firmware 20261119v14 only)</a></li>
+    </ul>
+
+    <h3>New in 20261204v17 (IC-705 E and J, based on Icom firmware 1.41)</h3>
+    <ul>
+      <li><strong>Based on Icom's firmware 1.41.</strong> Use the official <code>705E141.dat</code> / <code>705J141.dat</code> as input; the radio's
+        version text shows the official 1.41 and Icom's own 1.41 changes are included. The 1.40 releases (20261119v14) stay available for the 1.40 files.</li>
+      <li><strong>IC-705 E:</strong> transverter RF frequency also in the band stack register (BSR) window, and setting frequencies of 10&nbsp;GHz and above
+        from WSJT-X over CI-V. This release keeps Icom's own bootloader (no A/B slot switching).</li>
+      <li><strong>IC-705 J (test release):</strong> tested in an emulator with a J profile, not yet on a J radio. Fixed: &ldquo;LATITUDE&rdquo; instead of
+        &ldquo;OFF&rdquo; in Transverter &gt; Active, and a freeze when entering SET &gt; Transverter with the Japanese system language.</li>
+      <li><strong>App API:</strong> apps read the radio state, the own position and the D-STAR receive path through virtual files
+        (<code>@RADIO</code>, <code>@MYPOS</code>, <code>@DVHDR</code>, <code>@DVSD</code>) instead of firmware addresses &mdash; see the
+        <a href="https://github.com/sq6emm/icap-sdk#readme" rel="noopener">ICAP SDK</a>.</li>
+      <li><strong>APRS.APP v5</strong> uses this API (the app window shows <code>APRS v5a</code>); it fixes the APRS crash (&ldquo;data abort&rdquo;) of the
+        first 1.41 build. <code>Apps\APRS.CFG</code> is now in the bundle (beacon <code>comment=</code>, <code>txlevel=</code>).</li>
     </ul>
 
     <h3>New in 20261119v14</h3>

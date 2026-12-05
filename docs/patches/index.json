@@ -50,6 +50,93 @@
     },
     {
       "input": {
+        "file": "705E141.dat",
+        "md5": "642ea98f39d280e3c921c85694407039",
+        "radio": "IC-705",
+        "region": "E",
+        "version": "1.41"
+      },
+      "release": {
+        "name": "705E141_20261204v17",
+        "patch_file": "705E141_20261204v17.json",
+        "patch_sha256": "50c6c186a5f12a8dc1145e2f4c7f1e6af3205bcf8b6cf0923916a8672071e254",
+        "label": "20261204v17",
+        "date": "2026-12-05",
+        "title": "IC-705 E 1.41 + transverter + ICAP decoders, beacon, QSO mode, APRS & PSKReporter (20261204v17)",
+        "description": "IC-705 E 1.41 custom firmware 20261204v17",
+        "features": [
+          "BASED ON ICOM FIRMWARE 1.41: all changes of the previous E release ported to Icom's new 1.41 (the radio's version text shows the official 1.41; Icom's own 1.41 changes are included). Use the official 705E141.dat as input",
+          "Status: installed and running on an IC-705 E and tested in the full emulator. Transmit functions were not re-tested on hardware with 1.41 yet (transverter power / TX delay, ATT / P.AMP, 50 / 70 MHz, beacon / QSO, APRS beacon) - first transmissions into a dummy load",
+          "Transverter support: 8 slots (TRV1\u2013TRV8, RF / IF), RF shown on the display up to 122 GHz, also in the band stack register (BSR) window",
+          "CI-V frequency read/write in RF terms, including setting frequencies of 10 GHz and above from WSJT-X",
+          "Per-transverter maximum TX power, TX delay (up to 300 ms, all modes), ATT and P.AMP",
+          "Scope Set > Scope dB/div: 10 / 6 / 3 / 1 dB per division for spectrum and waterfall, noise floor anchored automatically",
+          "Extended TX ranges and 4 m (70 MHz) TX from the E base build",
+          "Opening screen shows 'customized by Dawid SQ6EMM - 20261204v17'; the radio's version text stays official",
+          "SD-card apps: MENU > SET > Apps (\\IC-705\\Apps\\)",
+          "SD-card decoder apps (ICAP): Q65, FT8, JT4, PI4 and WSPR on the DECODE screen, WSJT-X-style output",
+          "Automatic PSKReporter spotting: every decode is reported when your own callsign and locator are set on the radio and it has network (the firmware carries no personal data; spot frequency is the true on-air RF, transverter-aware)",
+          "On-radio beacon: in a decoder mode, a LONG press of the mode tile in the emission popup arms / disarms a period-aligned beacon (DE <call> <locator>); while armed, a red rounded frame marks the main-screen emission button",
+          "DECODE > SET in a decoder mode: SUBMODE (JT4 A..G, Q65 A..E) and PSKREPORT (ON / OFF) per mode, kept by the radio",
+          "QSO mode for FT8, Q65 and JT4: tap a decoded line, wait about a second, tap the proposed 'TX?' line - the radio sends that one message in the period opposite to the other station. CQ: keep holding the mode tile past the red frame until it turns green. The radio never advances a QSO by itself; PTT, EXIT or TRANSMIT stop at once",
+          "QSOs are logged as ADIF records in Apps\\ICAPQSO.ADI on the SD card",
+          "APRS: MENU > SET > GPS > GPS TX Mode has a 4th choice 'APRS' - position beacon as 1200 Bd AFSK on the current frequency, FM only; received APRS stations appear in the radio's RX History. Uses APRS.APP (v5) from the SD-apps bundle; beacon comment and TX level in Apps\\APRS.CFG",
+          "NEW for app developers: the ICAP loader gives apps the radio state, the own position and the D-STAR receive path through virtual files (@RADIO, @MYPOS, @DVHDR, @DVSD), so apps no longer need firmware addresses (see the ICAP SDK). APRS.APP v5 uses it; this also fixes the APRS crash ('data abort') seen with the first 1.41 build",
+          "Bootloader: this release keeps Icom's own bootloader (no A/B slot switching). To go back, install the previous .dat (for example the official 705E141.dat) with the normal SD-card update",
+          "The firmware image and the SD-apps bundle 20261204v17 belong together: download the bundle on this page and copy ALL its files to \\IC-705\\Apps\\ (ICAPSPOT.BIN and ICAPCOLD.BIN are accepted only by this image; the 1.40 bundles are refused)"
+        ],
+        "output_md5": "e3dc4f8e42d833455e36bbdf2f0399c2",
+        "output_main_md5": "0dc6fe27e71b4e7d0e964d336094e6a5",
+        "bootloader": false,
+        "tx_outside_amateur_bands": true
+      }
+    },
+    {
+      "input": {
+        "file": "705J141.dat",
+        "md5": "ed3093d8ac3239e442031782efe4ca7b",
+        "radio": "IC-705",
+        "region": "J",
+        "version": "1.41"
+      },
+      "release": {
+        "name": "705J141_20261204v17",
+        "patch_file": "705J141_20261204v17.json",
+        "patch_sha256": "597204080af0cc1fb70dc6b2e8299a1b06ec8ae7565a7407bfda97ee0fce2781",
+        "label": "20261204v17",
+        "date": "2026-12-05",
+        "title": "IC-705 J 1.41 + transverter + ICAP decoders, beacon, QSO mode, APRS & PSKReporter (20261204v17, TEST)",
+        "description": "IC-705 J1.41 custom 20261204v17",
+        "features": [
+          "BASED ON ICOM FIRMWARE 1.41: the changes of the J 20261119v14 release ported to Icom's new J 1.41 (the radio's version text shows the official 1.41; Icom's own 1.41 changes are included). Use the official 705J141.dat as input",
+          "TEST RELEASE: tested in the full emulator with an IC-705 J profile (SD-card update, transverter menu, ICAP apps, dB/div, English and Japanese UI), NOT yet installed on a J radio. The earlier J release (1.40, v14) was installed on a J radio. First transmissions into a dummy load",
+          "Fixed since J v14: the first item of Transverter > Active showed 'LATITUDE' instead of 'OFF'; with the Japanese system language, entering SET > Transverter froze the radio",
+          "Transverter support: 8 slots (TRV1\u2013TRV8, RF / IF), RF shown on the main display up to 122 GHz (not in the BSR window on J)",
+          "CI-V frequency read/write in RF terms (setting frequencies of 10 GHz and above over CI-V is not supported on J; reading works)",
+          "Per-transverter maximum TX power, TX delay (up to 300 ms, all modes), ATT and P.AMP",
+          "Scope Set > Scope dB/div: 10 / 6 / 3 / 1 dB per division for spectrum and waterfall, noise floor anchored automatically",
+          "Custom A/B bootloader: hold POWER at power-on until the LED blinks (~3 s) to boot the other firmware slot",
+          "Opening screen shows 'customized by Dawid SQ6EMM - 20261204v17'; the radio's version text stays official",
+          "SD-card apps: MENU > SET > Apps (\\IC-705\\Apps\\). With the Japanese UI the added menu rows (transverter, Apps) have no text labels but work",
+          "Extended TX: HF transmit unlocked (verified on a J radio with the 1.40 release). 2 m / 70 cm: on the Japanese version the transmit limit is set by the hardware - no output power above 146.000 MHz",
+          "SD-card decoder apps (ICAP): Q65, FT8, JT4, PI4 and WSPR on the DECODE screen, WSJT-X-style output",
+          "Automatic PSKReporter spotting: every decode is reported when your own callsign and locator are set on the radio and it has network (the firmware carries no personal data; spot frequency is the true on-air RF, transverter-aware)",
+          "On-radio beacon: in a decoder mode, a LONG press of the mode tile in the emission popup arms / disarms a period-aligned beacon (DE <call> <locator>); while armed, a red rounded frame marks the main-screen emission button",
+          "DECODE > SET in a decoder mode: SUBMODE (JT4 A..G, Q65 A..E) and PSKREPORT (ON / OFF) per mode, kept by the radio",
+          "QSO mode for FT8, Q65 and JT4: tap a decoded line, wait about a second, tap the proposed 'TX?' line - the radio sends that one message in the period opposite to the other station. CQ: keep holding the mode tile past the red frame until it turns green. The radio never advances a QSO by itself; PTT, EXIT or TRANSMIT stop at once",
+          "QSOs are logged as ADIF records in Apps\\ICAPQSO.ADI on the SD card",
+          "APRS: MENU > SET > GPS > GPS TX Mode has a 4th choice 'APRS' - position beacon as 1200 Bd AFSK on the current frequency, FM only; received APRS stations appear in the radio's RX History. Uses APRS.APP (v5) from the SD-apps bundle; beacon comment and TX level in Apps\\APRS.CFG",
+          "NEW for app developers: the ICAP loader gives apps the radio state, the own position and the D-STAR receive path through virtual files (@RADIO, @MYPOS, @DVHDR, @DVSD), so apps no longer need firmware addresses (see the ICAP SDK). APRS.APP v5 uses it; this also fixes the APRS crash ('data abort') seen with the first 1.41 build",
+          "The firmware image and the J SD-apps bundle 20261204v17 belong together: copy ALL its files to \\IC-705\\Apps\\ (ICAPSPOT.BIN and ICAPCOLD.BIN are J 1.41 only; E or 1.40 files are refused)"
+        ],
+        "output_md5": "41d63a60ee87b02e2b1e1e5c818a34a0",
+        "output_main_md5": "8df76255ec1cc23229573267bb42a04d",
+        "bootloader": true,
+        "tx_outside_amateur_bands": true
+      }
+    },
+    {
+      "input": {
         "file": "705E140.dat",
         "md5": "2c9c1d7f3fc80ef173e01d841cd1248a",
         "radio": "IC-705",
