@@ -19,8 +19,8 @@ latest release.
 | Official file | Release | Output MD5 |
 |---|---|---|
 | IC-9700 `9700E150.dat` (`6f04fd2248ba39254ed01b30b52ce36a`) | 20261119v14 (install together with SD apps 20261119v14) — TRV per MAIN/SUB (DUAL, SAT) with per-transverter ATT / P.AMP, scope dB/div, A/B bootloader, ICAP decoders (Q65/FT8/JT4/PI4/WSPR), beacon, QSO mode (FT8/Q65/JT4), APRS GPS TX mode, PSKReporter | `348d1d6118c94e05df0b3027f2dbd103` |
-| IC-705 `705E141.dat` (`642ea98f39d280e3c921c85694407039`) | **20261204v17, based on Icom 1.41** (with SD apps 20261204v17) — all features of the E 1.40 release plus GHz display in the BSR window and CI-V SET >= 10 GHz (WSJT-X), app API (@RADIO / @MYPOS / @DVHDR / @DVSD), APRS.APP v5, A/B bootloader. Installed and running on an IC-705 E; TX functions not yet re-tested on 1.41 hardware | `4d99b45fe03d2a6dfa5f176e1336e205` |
-| IC-705 `705J141.dat` (`ed3093d8ac3239e442031782efe4ca7b`) | **20261204v17 TEST, based on Icom 1.41** (with SD apps 20261204v17 for J) — J v14 features + fixes (Transverter > Active label, freeze with Japanese UI), app API, APRS.APP v5, A/B bootloader. Tested in an emulator with a J profile, not yet on a J radio | `41d63a60ee87b02e2b1e1e5c818a34a0` |
+| IC-705 `705E141.dat` (`642ea98f39d280e3c921c85694407039`) | **20261204v17, based on Icom 1.41** (with SD apps 20261204v17) — all features of the E 1.40 release plus GHz display in the BSR window and CI-V SET >= 10 GHz (WSJT-X), app API (@RADIO / @MYPOS / @DVHDR / @DVSD), APRS.APP v6, A/B bootloader. Installed and running on an IC-705 E; TX functions not yet re-tested on 1.41 hardware | `4d99b45fe03d2a6dfa5f176e1336e205` |
+| IC-705 `705J141.dat` (`ed3093d8ac3239e442031782efe4ca7b`) | **20261204v17 TEST, based on Icom 1.41** (with SD apps 20261204v17 for J) — J v14 features + fixes (Transverter > Active label, freeze with Japanese UI), app API, APRS.APP v6, A/B bootloader. Tested in an emulator with a J profile, not yet on a J radio | `41d63a60ee87b02e2b1e1e5c818a34a0` |
 
 The IC-705 releases extend the TX frequency ranges beyond the amateur bands. You alone are
 responsible for transmitting only where your licence and national regulations allow.
@@ -37,8 +37,11 @@ responsible for transmitting only where your licence and national regulations al
 - **App API:** apps get the radio state, the own position and the D-STAR receive path through the virtual files
   `@RADIO`, `@MYPOS`, `@DVHDR`, `@DVSD` instead of firmware addresses (documented in
   [ICAP SDK](https://github.com/sq6emm/icap-sdk)).
-- **APRS.APP v5** uses the API (window shows `APRS v5a`) and fixes the APRS crash of the first 1.41 build;
-  `APRS.CFG` (beacon `comment=`, `txlevel=`) is now in the bundle.
+- **APRS.APP v6** uses the API (window shows `APRS v6a`) and fixes the APRS crash of the first 1.41 build;
+  `APRS.CFG` (beacon `comment=`, `ssid=`, `txlevel=`) is in the bundle.
+- **APRS beacon without SSID by default** (all radios, APRS.APP v6, updated in the 705 and 9700 bundles on 2026-12-05):
+  the beacon carries your plain call sign (e.g. `SQ6EMM`, before: `SQ6EMM-9`, IC-9700 `-1`); add `ssid=-9` to
+  `Apps\APRS.CFG` for an SSID.
 - Firmware and SD-apps bundle 20261204v17 must be installed together; 1.40 bundles are refused by the 1.41 images.
 - Not yet re-tested on 1.41 hardware: transmit functions (transverter power / TX delay, ATT / P.AMP, 50 / 70 MHz,
   beacon / QSO, APRS beacon). Make the first transmissions on a dummy load.

@@ -35,7 +35,7 @@
     "PTT, EXIT or TRANSMIT end a transmission at once and block further ones until the next deliberate tap",
     "QSOs are logged as ADIF records in Apps\\ICAPQSO.ADI on the SD card (the file is only ever appended to)",
     "If the radio refuses to transmit, the DECODE screen now says why: 'TX refused: <reason>' names the condition that is not met",
-    "APRS (new): MENU > SET > GPS > GPS TX Mode has a 4th choice 'APRS' - position beacon as 1200 Bd AFSK on the current frequency, FM only; received APRS stations appear in the radio's RX History. Needs APRS.APP from the SD-apps bundle in \\Apps\\; the loader starts and stops it by itself with the menu choice",
+    "APRS (new): MENU > SET > GPS > GPS TX Mode has a 4th choice 'APRS' - position beacon as 1200 Bd AFSK on the current frequency, FM only; received APRS stations appear in the radio's RX History. Needs APRS.APP from the SD-apps bundle in \\Apps\\; the loader starts and stops it by itself with the menu choice. Updated bundle (APRS.APP v6): the beacon uses your plain call sign (no SSID; earlier versions sent -1) unless Apps\\APRS.CFG has e.g. 'ssid=-1'; comment= and txlevel= in the same file",
     "NEW FIRMWARE IMAGE in this release: the image and the SD-apps bundle 20261119v14 must be installed TOGETHER (copy ALL files of the bundle to \\IC-9700\\Apps\\, update the firmware, power-cycle). The runtime files ICAPRT / ICAPTX / ICAPSPOT / ICAPCOLD.BIN of this bundle are refused by the older image and the older ones by this image - the radio then runs without apps"
    ],
    "status": "active",
@@ -69,7 +69,7 @@
     "DECODE > SET in a decoder mode: SUBMODE (JT4 A..G, Q65 A..E) and PSKREPORT (ON / OFF) per mode, kept by the radio",
     "QSO mode for FT8, Q65 and JT4: tap a decoded line, wait about a second, tap the proposed 'TX?' line - the radio sends that one message in the period opposite to the other station. CQ: keep holding the mode tile past the red frame until it turns green. The radio never advances a QSO by itself; PTT, EXIT or TRANSMIT stop at once",
     "QSOs are logged as ADIF records in Apps\\ICAPQSO.ADI on the SD card",
-    "APRS: MENU > SET > GPS > GPS TX Mode has a 4th choice 'APRS' - position beacon as 1200 Bd AFSK on the current frequency, FM only; received APRS stations appear in the radio's RX History. Uses APRS.APP (v5) from the SD-apps bundle; beacon comment and TX level in Apps\\APRS.CFG",
+    "APRS: MENU > SET > GPS > GPS TX Mode has a 4th choice 'APRS' - position beacon as 1200 Bd AFSK on the current frequency, FM only; received APRS stations appear in the radio's RX History. Uses APRS.APP (v6) from the SD-apps bundle. The beacon goes out with your plain call sign (no SSID) unless Apps\\APRS.CFG has e.g. 'ssid=-9'; beacon comment and TX level are set in the same file",
     "NEW for app developers: the ICAP loader gives apps the radio state, the own position and the D-STAR receive path through virtual files (@RADIO, @MYPOS, @DVHDR, @DVSD), so apps no longer need firmware addresses (see the ICAP SDK). APRS.APP v5 uses it; this also fixes the APRS crash ('data abort') seen with the first 1.41 build",
     "Custom A/B bootloader: hold POWER at power-on until the LED blinks (~3 s) to boot the other firmware slot (the first upload of this release on 2026-12-05 lacked it by mistake; the firmware itself is unchanged)",
     "The firmware image and the SD-apps bundle 20261204v17 belong together: download the bundle on this page and copy ALL its files to \\IC-705\\Apps\\ (ICAPSPOT.BIN and ICAPCOLD.BIN are accepted only by this image; the 1.40 bundles are refused)"
@@ -107,7 +107,7 @@
     "DECODE > SET in a decoder mode: SUBMODE (JT4 A..G, Q65 A..E) and PSKREPORT (ON / OFF) per mode, kept by the radio",
     "QSO mode for FT8, Q65 and JT4: tap a decoded line, wait about a second, tap the proposed 'TX?' line - the radio sends that one message in the period opposite to the other station. CQ: keep holding the mode tile past the red frame until it turns green. The radio never advances a QSO by itself; PTT, EXIT or TRANSMIT stop at once",
     "QSOs are logged as ADIF records in Apps\\ICAPQSO.ADI on the SD card",
-    "APRS: MENU > SET > GPS > GPS TX Mode has a 4th choice 'APRS' - position beacon as 1200 Bd AFSK on the current frequency, FM only; received APRS stations appear in the radio's RX History. Uses APRS.APP (v5) from the SD-apps bundle; beacon comment and TX level in Apps\\APRS.CFG",
+    "APRS: MENU > SET > GPS > GPS TX Mode has a 4th choice 'APRS' - position beacon as 1200 Bd AFSK on the current frequency, FM only; received APRS stations appear in the radio's RX History. Uses APRS.APP (v6) from the SD-apps bundle. The beacon goes out with your plain call sign (no SSID) unless Apps\\APRS.CFG has e.g. 'ssid=-9'; beacon comment and TX level are set in the same file",
     "NEW for app developers: the ICAP loader gives apps the radio state, the own position and the D-STAR receive path through virtual files (@RADIO, @MYPOS, @DVHDR, @DVSD), so apps no longer need firmware addresses (see the ICAP SDK). APRS.APP v5 uses it; this also fixes the APRS crash ('data abort') seen with the first 1.41 build",
     "The firmware image and the J SD-apps bundle 20261204v17 belong together: copy ALL its files to \\IC-705\\Apps\\ (ICAPSPOT.BIN and ICAPCOLD.BIN are J 1.41 only; E or 1.40 files are refused)"
    ],

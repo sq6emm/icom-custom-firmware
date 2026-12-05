@@ -210,8 +210,10 @@
       <li><strong>App API:</strong> apps read the radio state, the own position and the D-STAR receive path through virtual files
         (<code>@RADIO</code>, <code>@MYPOS</code>, <code>@DVHDR</code>, <code>@DVSD</code>) instead of firmware addresses &mdash; see the
         <a href="https://github.com/sq6emm/icap-sdk#readme" rel="noopener">ICAP SDK</a>.</li>
-      <li><strong>APRS.APP v5</strong> uses this API (the app window shows <code>APRS v5a</code>); it fixes the APRS crash (&ldquo;data abort&rdquo;) of the
-        first 1.41 build. <code>Apps\APRS.CFG</code> is now in the bundle (beacon <code>comment=</code>, <code>txlevel=</code>).</li>
+      <li><strong>APRS.APP v6</strong> uses this API (the app window shows <code>APRS v6a</code>); it fixes the APRS crash (&ldquo;data abort&rdquo;) of the
+        first 1.41 build. <code>Apps\APRS.CFG</code> is in the bundle (beacon <code>comment=</code>, <code>ssid=</code>, <code>txlevel=</code>).</li>
+      <li><strong>APRS beacon without SSID by default</strong> (IC-705 and IC-9700 bundles, updated 2026-12-05): the beacon carries your plain call sign
+        (e.g. <code>SQ6EMM</code>; earlier <code>SQ6EMM-9</code>, IC-9700 <code>-1</code>). For an SSID add e.g. <code>ssid=-9</code> to <code>Apps\APRS.CFG</code>.</li>
     </ul>
 
     <h3>New in 20261119v14 (current IC-9700 release; also included in the IC-705 1.41 releases)</h3>
