@@ -196,15 +196,13 @@
     <ul class="apps-dl">
       <li><a href="apps/ICAP-apps-705E-20261204v17.zip" download>IC-705 E (Icom 1.41) &mdash; SD-apps bundle 20261204v17 (for firmware 20261204v17 only)</a></li>
       <li><a href="apps/ICAP-apps-705J-20261204v17.zip" download>IC-705 J (Icom 1.41) &mdash; SD-apps bundle 20261204v17 (for the J firmware 20261204v17 only; ICAPSPOT.BIN / ICAPCOLD.BIN differ from E)</a></li>
-      <li><a href="apps/ICAP-apps-705E-20261119v14.zip" download>IC-705 E (Icom 1.40) &mdash; SD-apps bundle 20261119v14 (for firmware 20261119v14 only)</a></li>
-      <li><a href="apps/ICAP-apps-705J-20261119v14.zip" download>IC-705 J (Icom 1.40) &mdash; SD-apps bundle 20261119v14 (for the J firmware 20261119v14 only; ICAPSPOT.BIN / ICAPCOLD.BIN differ from E)</a></li>
       <li><a href="apps/ICAP-apps-9700-20261119v14.zip" download>IC-9700 &mdash; SD-apps bundle 20261119v14 (for firmware 20261119v14 only)</a></li>
     </ul>
 
     <h3>New in 20261204v17 (IC-705 E and J, based on Icom firmware 1.41)</h3>
     <ul>
       <li><strong>Based on Icom's firmware 1.41.</strong> Use the official <code>705E141.dat</code> / <code>705J141.dat</code> as input; the radio's
-        version text shows the official 1.41 and Icom's own 1.41 changes are included. The 1.40 releases (20261119v14) stay available for the 1.40 files.</li>
+        version text shows the official 1.41 and Icom's own 1.41 changes are included. Only the latest release is offered; the IC-705 1.40 files are no longer supported.</li>
       <li><strong>IC-705 E:</strong> transverter RF frequency also in the band stack register (BSR) window, and setting frequencies of 10&nbsp;GHz and above
         from WSJT-X over CI-V. Includes the A/B bootloader.</li>
       <li><strong>IC-705 J (test release):</strong> tested in an emulator with a J profile, not yet on a J radio. Fixed: &ldquo;LATITUDE&rdquo; instead of
@@ -216,7 +214,7 @@
         first 1.41 build. <code>Apps\APRS.CFG</code> is now in the bundle (beacon <code>comment=</code>, <code>txlevel=</code>).</li>
     </ul>
 
-    <h3>New in 20261119v14</h3>
+    <h3>New in 20261119v14 (current IC-9700 release; also included in the IC-705 1.41 releases)</h3>
     <ul>
       <li><strong>QSO mode verified on the IC-705 E and the IC-9700.</strong> A tap on the <code>TX?</code> line that comes too early is no longer
         ignored silently: the screen shows <code>QSO: wait 1 s, tap again</code>.</li>
