@@ -59,7 +59,7 @@
       "release": {
         "name": "705E141_20261204v17",
         "patch_file": "705E141_20261204v17.json",
-        "patch_sha256": "50c6c186a5f12a8dc1145e2f4c7f1e6af3205bcf8b6cf0923916a8672071e254",
+        "patch_sha256": "28c2cbeefc93a6829dbae130525262eae14e086f5be6cccccc6bd28ac0b5299d",
         "label": "20261204v17",
         "date": "2026-12-05",
         "title": "IC-705 E 1.41 + transverter + ICAP decoders, beacon, QSO mode, APRS & PSKReporter (20261204v17)",
@@ -82,12 +82,12 @@
           "QSOs are logged as ADIF records in Apps\\ICAPQSO.ADI on the SD card",
           "APRS: MENU > SET > GPS > GPS TX Mode has a 4th choice 'APRS' - position beacon as 1200 Bd AFSK on the current frequency, FM only; received APRS stations appear in the radio's RX History. Uses APRS.APP (v5) from the SD-apps bundle; beacon comment and TX level in Apps\\APRS.CFG",
           "NEW for app developers: the ICAP loader gives apps the radio state, the own position and the D-STAR receive path through virtual files (@RADIO, @MYPOS, @DVHDR, @DVSD), so apps no longer need firmware addresses (see the ICAP SDK). APRS.APP v5 uses it; this also fixes the APRS crash ('data abort') seen with the first 1.41 build",
-          "Bootloader: this release keeps Icom's own bootloader (no A/B slot switching). To go back, install the previous .dat (for example the official 705E141.dat) with the normal SD-card update",
+          "Custom A/B bootloader: hold POWER at power-on until the LED blinks (~3 s) to boot the other firmware slot (the first upload of this release on 2026-12-05 lacked it by mistake; the firmware itself is unchanged)",
           "The firmware image and the SD-apps bundle 20261204v17 belong together: download the bundle on this page and copy ALL its files to \\IC-705\\Apps\\ (ICAPSPOT.BIN and ICAPCOLD.BIN are accepted only by this image; the 1.40 bundles are refused)"
         ],
-        "output_md5": "e3dc4f8e42d833455e36bbdf2f0399c2",
+        "output_md5": "4d99b45fe03d2a6dfa5f176e1336e205",
         "output_main_md5": "0dc6fe27e71b4e7d0e964d336094e6a5",
-        "bootloader": false,
+        "bootloader": true,
         "tx_outside_amateur_bands": true
       }
     },

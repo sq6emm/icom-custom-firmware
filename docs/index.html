@@ -100,8 +100,6 @@
       <li><strong>IC-9700:</strong> hold POWER while connecting the DC supply (about 5&nbsp;s).</li>
       <li><strong>IC-705:</strong> hold POWER at power-on until the LED blinks (about 3&nbsp;s).</li>
     </ul>
-    <p>The IC-705 E release for Icom firmware 1.41 keeps Icom's own bootloader (no slot switching); go back by installing the
-      previous <code>.dat</code> with the normal SD-card update.</p>
     <p>A slot that is structurally damaged is detected, and the radio falls back to the other slot automatically.</p>
 
     <h3>Before you connect a transverter</h3>
@@ -208,7 +206,7 @@
       <li><strong>Based on Icom's firmware 1.41.</strong> Use the official <code>705E141.dat</code> / <code>705J141.dat</code> as input; the radio's
         version text shows the official 1.41 and Icom's own 1.41 changes are included. The 1.40 releases (20261119v14) stay available for the 1.40 files.</li>
       <li><strong>IC-705 E:</strong> transverter RF frequency also in the band stack register (BSR) window, and setting frequencies of 10&nbsp;GHz and above
-        from WSJT-X over CI-V. This release keeps Icom's own bootloader (no A/B slot switching).</li>
+        from WSJT-X over CI-V. Includes the A/B bootloader.</li>
       <li><strong>IC-705 J (test release):</strong> tested in an emulator with a J profile, not yet on a J radio. Fixed: &ldquo;LATITUDE&rdquo; instead of
         &ldquo;OFF&rdquo; in Transverter &gt; Active, and a freeze when entering SET &gt; Transverter with the Japanese system language.</li>
       <li><strong>App API:</strong> apps read the radio state, the own position and the D-STAR receive path through virtual files

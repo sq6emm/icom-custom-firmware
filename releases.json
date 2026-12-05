@@ -71,7 +71,7 @@
     "QSOs are logged as ADIF records in Apps\\ICAPQSO.ADI on the SD card",
     "APRS: MENU > SET > GPS > GPS TX Mode has a 4th choice 'APRS' - position beacon as 1200 Bd AFSK on the current frequency, FM only; received APRS stations appear in the radio's RX History. Uses APRS.APP (v5) from the SD-apps bundle; beacon comment and TX level in Apps\\APRS.CFG",
     "NEW for app developers: the ICAP loader gives apps the radio state, the own position and the D-STAR receive path through virtual files (@RADIO, @MYPOS, @DVHDR, @DVSD), so apps no longer need firmware addresses (see the ICAP SDK). APRS.APP v5 uses it; this also fixes the APRS crash ('data abort') seen with the first 1.41 build",
-    "Bootloader: this release keeps Icom's own bootloader (no A/B slot switching). To go back, install the previous .dat (for example the official 705E141.dat) with the normal SD-card update",
+    "Custom A/B bootloader: hold POWER at power-on until the LED blinks (~3 s) to boot the other firmware slot (the first upload of this release on 2026-12-05 lacked it by mistake; the firmware itself is unchanged)",
     "The firmware image and the SD-apps bundle 20261204v17 belong together: download the bundle on this page and copy ALL its files to \\IC-705\\Apps\\ (ICAPSPOT.BIN and ICAPCOLD.BIN are accepted only by this image; the 1.40 bundles are refused)"
    ],
    "status": "active",

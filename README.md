@@ -19,7 +19,7 @@ latest release.
 | Official file | Release | Output MD5 |
 |---|---|---|
 | IC-9700 `9700E150.dat` (`6f04fd2248ba39254ed01b30b52ce36a`) | 20261119v14 (install together with SD apps 20261119v14) — TRV per MAIN/SUB (DUAL, SAT) with per-transverter ATT / P.AMP, scope dB/div, A/B bootloader, ICAP decoders (Q65/FT8/JT4/PI4/WSPR), beacon, QSO mode (FT8/Q65/JT4), APRS GPS TX mode, PSKReporter | `348d1d6118c94e05df0b3027f2dbd103` |
-| IC-705 `705E141.dat` (`642ea98f39d280e3c921c85694407039`) | **20261204v17, based on Icom 1.41** (with SD apps 20261204v17) — all features of the E 1.40 release plus GHz display in the BSR window and CI-V SET >= 10 GHz (WSJT-X), app API (@RADIO / @MYPOS / @DVHDR / @DVSD), APRS.APP v5. Icom's own bootloader (no A/B). Installed and running on an IC-705 E; TX functions not yet re-tested on 1.41 hardware | `e3dc4f8e42d833455e36bbdf2f0399c2` |
+| IC-705 `705E141.dat` (`642ea98f39d280e3c921c85694407039`) | **20261204v17, based on Icom 1.41** (with SD apps 20261204v17) — all features of the E 1.40 release plus GHz display in the BSR window and CI-V SET >= 10 GHz (WSJT-X), app API (@RADIO / @MYPOS / @DVHDR / @DVSD), APRS.APP v5, A/B bootloader. Installed and running on an IC-705 E; TX functions not yet re-tested on 1.41 hardware | `4d99b45fe03d2a6dfa5f176e1336e205` |
 | IC-705 `705J141.dat` (`ed3093d8ac3239e442031782efe4ca7b`) | **20261204v17 TEST, based on Icom 1.41** (with SD apps 20261204v17 for J) — J v14 features + fixes (Transverter > Active label, freeze with Japanese UI), app API, APRS.APP v5, A/B bootloader. Tested in an emulator with a J profile, not yet on a J radio | `41d63a60ee87b02e2b1e1e5c818a34a0` |
 | IC-705 `705E140.dat` (`2c9c1d7f3fc80ef173e01d841cd1248a`) | 20261119v14 (with SD apps 20261119v14) — TRV with per-transverter ATT / P.AMP, scope dB/div, A/B bootloader, extended TX ranges, ICAP decoders, beacon, QSO mode (FT8/Q65/JT4), APRS GPS TX mode, PSKReporter | `70af0dea75a3b6cc3c555cbe35d21c36` |
 | IC-705 `705J140.dat` (`b605171288db4a74e0992a8f2afcb1c3`) | 20261119v14 (with SD apps 20261119v14 for J) — same features as the E release (TRV with per-transverter ATT / P.AMP, scope dB/div, A/B bootloader, ICAP decoders, beacon, QSO mode, APRS GPS TX mode, PSKReporter); installation confirmed on an IC-705 J. HF TX unlocked and verified on J; 2 m / 70 cm TX stays within the Japanese band plan (hardware limit, no output above 146.000 MHz) | `1084dcdc5180e561394a50759725f04a` |
@@ -32,7 +32,7 @@ responsible for transmitting only where your licence and national regulations al
 - **Based on Icom's firmware 1.41:** input is the official `705E141.dat` / `705J141.dat`. The radio's version text
   shows the official 1.41; Icom's own 1.41 changes are included. The 1.40 releases stay available for the 1.40 files.
 - **IC-705 E:** transverter RF also in the band stack register (BSR) window; CI-V SET of frequencies >= 10 GHz (WSJT-X).
-  This release keeps Icom's own bootloader (no A/B slot switching): go back by installing the previous `.dat`.
+  Includes the A/B bootloader (the first upload of this release lacked it by mistake; same firmware).
 - **IC-705 J (test release):** tested in an emulator with a J profile, not yet on a J radio. Fixed: "LATITUDE" instead
   of "OFF" in Transverter > Active; freeze when entering SET > Transverter with the Japanese system language.
 - **App API:** apps get the radio state, the own position and the D-STAR receive path through the virtual files
@@ -94,8 +94,7 @@ python3 icom_patch.py patches/705J140_20261119v14.json 705J140.dat 705J_20261119
   the SD-card update. A power loss at that moment can require recovery with a flash
   programmer — use a stable power supply.
 - IC-9700 slot switch: hold POWER while connecting the DC supply (~5 s) to boot the other
-  firmware slot. IC-705: hold POWER at power-on until the LED blinks (~3 s). The IC-705 E
-  1.41 release (20261204v17) keeps Icom's bootloader and has no slot switch.
+  firmware slot. IC-705: hold POWER at power-on until the LED blinks (~3 s).
 - Before connecting a transverter, verify TX delay (scope SEND vs RF) and output power on a
   dummy load.
 - You alone are responsible for transmitting only where your licence and national
